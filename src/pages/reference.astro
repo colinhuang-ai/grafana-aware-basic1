@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const entries = (await getCollection('references')).sort((a, b) => a.data.order - b.data.order);
+const rendered = await Promise.all(
+  entries.map(async (e) => ({ data: e.data, Content: (await e.render()).Content }))
+);
+---
+<BaseLayout title="Reference — Ebook Monitoring & Troubleshooting">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Reference</h2>
+      <p>Ebook, video khoá học và tài nguyên tham khảo. Thêm/sửa link trong <code>src/content/references/</code>.</p>
+    </div>
+    {rendered.map(({ data, Content }) => (
+      <section class="ref-section">
+        <h2>{data.title}</h2>
+        {data.description && <p>{data.description}</p>}
+        <div class="prose"><Content /></div>
+      </section>
+    ))}
+  </div>
+</BaseLayout>

@@ -1,0 +1,31 @@
+---
+import { getCollection } from 'astro:content';
+import PostLayout from '../../layouts/PostLayout.astro';
+
+export async function getStaticPaths() {
+  const lessons = (await getCollection('lessons')).sort((a, b) => a.data.order - b.data.order);
+  return lessons.map((entry, i) => ({
+    params: { slug: entry.slug },
+    props: { entry, lessons, index: i },
+  }));
+}
+
+const { entry, lessons, index } = Astro.props;
+const { Content } = await entry.render();
+const prev = lessons[index - 1];
+const next = lessons[index + 1];
+const meta = `Session ${entry.data.session}${entry.data.duration ? ` · ${entry.data.duration}` : ''}`;
+---
+<PostLayout
+  title={entry.data.title}
+  description={entry.data.description}
+  meta={meta}
+  basePath="/noi-dung"
+  sidebarTitle="Nội dung"
+  items={lessons}
+  current={entry.slug}
+  prev={prev}
+  next={next}
+>
+  <Content />
+</PostLayout>

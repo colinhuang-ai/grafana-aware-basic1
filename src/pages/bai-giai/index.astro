@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const solutions = (await getCollection('solutions')).sort((a, b) => a.data.order - b.data.order);
+---
+<BaseLayout title="Bài giải — Ebook Monitoring & Troubleshooting">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Bài giải lab</h2>
+      <p>Lời giải chi tiết, code chạy được và giải thích vì sao cho từng bài lab.</p>
+    </div>
+    <div class="grid">
+      {solutions.map((s) => (
+        <a class="card-link amber" href={`/bai-giai/${s.slug}`}>
+          <span class="num">{s.data.lab}</span>
+          <span class="tag">Lab {s.data.lab} · Session {s.data.session}</span>
+          <h3>{s.data.title}</h3>
+          <p>{s.data.description}</p>
+        </a>
+      ))}
+    </div>
+  </div>
+</BaseLayout>

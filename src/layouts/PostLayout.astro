@@ -1,0 +1,46 @@
+---
+import BaseLayout from './BaseLayout.astro';
+
+interface Item {
+  slug: string;
+  data: { title: string };
+}
+interface Props {
+  title: string;
+  description?: string;
+  meta?: string;
+  basePath: string;
+  sidebarTitle: string;
+  items: Item[];
+  current: string;
+  prev?: Item;
+  next?: Item;
+}
+const { title, description, meta, basePath, sidebarTitle, items, current, prev, next } = Astro.props;
+---
+<BaseLayout title={title} description={description}>
+  <div class="doc">
+    <aside class="sidebar">
+      <p class="sidebar-title">{sidebarTitle}</p>
+      <ul>
+        {items.map((it) => (
+          <li>
+            <a href={`${basePath}/${it.slug}`} class={it.slug === current ? 'active' : ''}>{it.data.title}</a>
+          </li>
+        ))}
+      </ul>
+    </aside>
+    <article class="content">
+      {meta && <div class="meta">{meta}</div>}
+      <h1>{title}</h1>
+      {description && <p class="lead">{description}</p>}
+      <div class="prose">
+        <slot />
+      </div>
+      <nav class="pager">
+        {prev ? <a href={`${basePath}/${prev.slug}`} class="prev">← {prev.data.title}</a> : <span></span>}
+        {next ? <a href={`${basePath}/${next.slug}`} class="next">{next.data.title} →</a> : <span></span>}
+      </nav>
+    </article>
+  </div>
+</BaseLayout>

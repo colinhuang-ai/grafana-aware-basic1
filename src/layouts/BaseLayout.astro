@@ -1,0 +1,34 @@
+---
+import '../styles/global.css';
+import Nav from '../components/Nav.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+const { title = 'Ebook Monitoring & Troubleshooting', description = 'Giáo trình giám sát hạ tầng k8s/infra, troubleshooting và tích hợp test vào CI/CD.' } = Astro.props;
+const year = new Date().getFullYear();
+---
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body>
+    <Nav />
+    <main>
+      <slot />
+    </main>
+    <footer class="site">
+      <div class="fin">
+        <span>© {year} Mario Education — Ebook Monitoring & Troubleshooting.</span>
+        <span>Xây bằng Astro · deploy trên Cloudflare Pages.</span>
+      </div>
+    </footer>
+  </body>
+</html>

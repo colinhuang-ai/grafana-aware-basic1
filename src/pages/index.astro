@@ -1,0 +1,56 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const lessons = (await getCollection('lessons')).sort((a, b) => a.data.order - b.data.order);
+const solutions = (await getCollection('solutions')).sort((a, b) => a.data.order - b.data.order);
+---
+<BaseLayout>
+  <section class="hero">
+    <div class="hero-inner">
+      <p class="kicker">Khoá đào tạo · 8 giờ · 5 session</p>
+      <h1>Monitoring, Troubleshooting<br />& Test Integration</h1>
+      <p>Ebook thực chiến về giám sát hạ tầng k8s/infra: thu thập metrics với Prometheus, trực quan hoá bằng Grafana/PromQL, đọc log &amp; xử lý sự cố, và tích hợp test tự động vào CI/CD với Jenkins. Nội dung thiên về <strong>tại sao (why)</strong>, không chỉ how.</p>
+      <div class="pills">
+        <span>Prometheus</span><span>Grafana</span><span>PromQL</span><span>Kubernetes</span><span>Jenkins</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Nội dung</h2>
+      <p>5 bài học chi tiết theo từng session của khoá.</p>
+    </div>
+    <div class="grid">
+      {lessons.map((l) => (
+        <a class="card-link" href={`/noi-dung/${l.slug}`}>
+          <span class="num">{l.data.session}</span>
+          <span class="tag">Session {l.data.session}{l.data.duration ? ` · ${l.data.duration}` : ''}</span>
+          <h3>{l.data.title}</h3>
+          <p>{l.data.description}</p>
+        </a>
+      ))}
+    </div>
+
+    <div class="section-head">
+      <h2>Bài giải</h2>
+      <p>Lời giải chi tiết cho các bài lab thực hành.</p>
+    </div>
+    <div class="grid">
+      {solutions.map((s) => (
+        <a class="card-link amber" href={`/bai-giai/${s.slug}`}>
+          <span class="num">{s.data.lab}</span>
+          <span class="tag">Lab {s.data.lab}</span>
+          <h3>{s.data.title}</h3>
+          <p>{s.data.description}</p>
+        </a>
+      ))}
+    </div>
+
+    <div class="section-head">
+      <h2>Reference</h2>
+      <p>Ebook, video và tài nguyên tham khảo — <a href="/reference">xem tất cả →</a></p>
+    </div>
+  </div>
+</BaseLayout>

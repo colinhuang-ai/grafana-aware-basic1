@@ -1,0 +1,19 @@
+---
+const links = [
+  { href: '/noi-dung', label: 'Nội dung' },
+  { href: '/bai-giai', label: 'Bài giải' },
+  { href: '/reference', label: 'Reference' },
+];
+const path = Astro.url.pathname;
+const isActive = (href: string) => path === href || path.startsWith(href + '/');
+---
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="/"><span class="dot">◆</span> Monitoring & Troubleshooting</a>
+    <nav>
+      {links.map((l) => (
+        <a href={l.href} class={isActive(l.href) ? 'active' : ''}>{l.label}</a>
+      ))}
+    </nav>
+  </div>
+</header>

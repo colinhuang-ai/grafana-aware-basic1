@@ -1,0 +1,31 @@
+---
+import { getCollection } from 'astro:content';
+import PostLayout from '../../layouts/PostLayout.astro';
+
+export async function getStaticPaths() {
+  const solutions = (await getCollection('solutions')).sort((a, b) => a.data.order - b.data.order);
+  return solutions.map((entry, i) => ({
+    params: { slug: entry.slug },
+    props: { entry, solutions, index: i },
+  }));
+}
+
+const { entry, solutions, index } = Astro.props;
+const { Content } = await entry.render();
+const prev = solutions[index - 1];
+const next = solutions[index + 1];
+const meta = `Bài giải · Lab ${entry.data.lab} · Session ${entry.data.session}`;
+---
+<PostLayout
+  title={entry.data.title}
+  description={entry.data.description}
+  meta={meta}
+  basePath="/bai-giai"
+  sidebarTitle="Bài giải"
+  items={solutions}
+  current={entry.slug}
+  prev={prev}
+  next={next}
+>
+  <Content />
+</PostLayout>
