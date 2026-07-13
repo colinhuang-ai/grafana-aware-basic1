@@ -1,23 +1,23 @@
 ---
 name: ebook-monitoring
-description: Bảo trì và mở rộng ebook Astro "Monitoring, Troubleshooting & Test Integration" (thư mục ebook/). Dùng khi cần thêm/sửa bài học, bài giải, reference, chỉnh giao diện, hoặc build & deploy lên Cloudflare Pages.
+description: Bảo trì và mở rộng ebook Astro "Monitoring, Troubleshooting & Test Integration" (project ở gốc repo). Dùng khi cần thêm/sửa bài học, bài giải, reference, chỉnh giao diện, hoặc build & deploy lên Cloudflare Pages.
 ---
 
 # Skill: Bảo trì ebook Monitoring & Troubleshooting
 
-Ebook là một site **Astro tĩnh** trong thư mục `ebook/`. Nội dung viết bằng **Markdown** qua Astro Content Collections. Menu trên cùng có 3 mục: **Nội dung** (`/noi-dung`), **Bài giải** (`/bai-giai`), **Reference** (`/reference`).
+Ebook là một site **Astro tĩnh** nằm ở **gốc repo**. Nội dung viết bằng **Markdown** qua Astro Content Collections. Menu trên cùng có 3 mục: **Nội dung** (`/noi-dung`), **Bài giải** (`/bai-giai`), **Reference** (`/reference`).
 
 ## Bản đồ nhanh
 
 | Việc cần làm | File / thư mục |
 |---|---|
-| Thêm/sửa bài học | `ebook/src/content/lessons/*.md` |
-| Thêm/sửa bài giải lab | `ebook/src/content/solutions/*.md` |
-| Thêm/sửa link tham khảo | `ebook/src/content/references/*.md` |
-| Đổi schema frontmatter | `ebook/src/content/config.ts` |
-| Đổi menu / thương hiệu | `ebook/src/components/Nav.astro` |
-| Đổi giao diện / màu | `ebook/src/styles/global.css` |
-| Bố cục trang bài viết | `ebook/src/layouts/PostLayout.astro` |
+| Thêm/sửa bài học | `src/content/lessons/*.md` |
+| Thêm/sửa bài giải lab | `src/content/solutions/*.md` |
+| Thêm/sửa link tham khảo | `src/content/references/*.md` |
+| Đổi schema frontmatter | `src/content/config.ts` |
+| Đổi menu / thương hiệu | `src/components/Nav.astro` |
+| Đổi giao diện / màu | `src/styles/global.css` |
+| Bố cục trang bài viết | `src/layouts/PostLayout.astro` |
 
 ## Quy ước viết bài (bám phong cách hiện tại)
 
@@ -29,7 +29,7 @@ Ebook là một site **Astro tĩnh** trong thư mục `ebook/`. Nội dung viế
 
 ## Thêm một BÀI HỌC mới
 
-Tạo `ebook/src/content/lessons/06-ten-bai.md`:
+Tạo `src/content/lessons/06-ten-bai.md`:
 
 ```markdown
 ---
@@ -49,7 +49,7 @@ order: 6
 
 ## Thêm một BÀI GIẢI mới
 
-Tạo `ebook/src/content/solutions/lab-06-ten.md`:
+Tạo `src/content/solutions/lab-06-ten.md`:
 
 ```markdown
 ---
@@ -66,7 +66,7 @@ order: 5
 
 ## Thêm REFERENCE (ebook / video)
 
-Sửa file có sẵn trong `ebook/src/content/references/` (ví dụ `01-monitoring.md`) và thêm dòng:
+Sửa file có sẵn trong `src/content/references/` (ví dụ `01-monitoring.md`) và thêm dòng:
 
 ```markdown
 - [Tên hiển thị](https://link) — mô tả ngắn
@@ -77,21 +77,25 @@ Hoặc tạo nhóm mới `04-chu-de.md` với frontmatter `title` và `order`.
 ## Ảnh (KHÔNG gen ảnh)
 
 - Ưu tiên tìm ảnh trên mạng rồi chèn: `![mô tả](https://link-anh)`.
-- Hoặc tải ảnh về `ebook/public/img/` và dùng `![mô tả](/img/ten.png)`.
+- Hoặc tải ảnh về `public/img/` và dùng `![mô tả](/img/ten.png)`.
 - Trong bài, chỗ cần ảnh mà chưa có link để nguyên callout `> 📷 **Ảnh đề xuất:** ... · từ khoá tìm: "..."`.
 - Ảnh kiến trúc Prometheus thật đang dùng: `https://prometheus.io/assets/architecture.png`.
 
 ## Build & Deploy
 
 ```bash
-cd ebook
-npm install           # lần đầu
+npm install           # lần đầu — CẦN wrangler v4 (đã ghim ^4 trong package.json)
 npm run dev           # xem tại http://localhost:4321
 npm run build         # xuất dist/
-npx wrangler pages deploy dist   # deploy Cloudflare Pages
+npx wrangler deploy   # deploy (dùng wrangler.jsonc → assets ./dist)
 ```
 
-Cấu hình Cloudflare Pages qua Git: build command `npm run build`, output `dist`, root directory `ebook`.
+Deploy dùng **Workers Static Assets**: file `wrangler.jsonc` ở gốc repo trỏ `assets.directory = ./dist`.
+Vì vậy `wrangler deploy` phục vụ site tĩnh, không cần Worker script.
+
+- Nếu build báo *"Missing entry-point..."* → môi trường đang dùng **wrangler v3**; chạy `npm install` để lấy v4.
+- Qua Git (Workers Builds): Build command `npm run build`, Deploy command `npx wrangler deploy`, root `/`.
+- Muốn dùng Cloudflare **Pages** (pages.dev): xoá `wrangler.jsonc` rồi `npx wrangler pages deploy dist`.
 
 ## Kiểm tra sau khi sửa
 

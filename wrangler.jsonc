@@ -1,0 +1,10 @@
+{
+  // Cấu hình deploy site TĨNH lên Cloudflare (Workers Static Assets).
+  // `wrangler deploy` sẽ phục vụ toàn bộ thư mục ./dist — không cần Worker script.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "monitoring-ebook",
+  "compatibility_date": "2026-07-11",
+  "assets": {
+    "directory": "./dist"
+  }
+}

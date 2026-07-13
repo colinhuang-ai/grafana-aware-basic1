@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=1024, minimum-scale=1, maximum-scale=1" />
+  <title>Monitoring & Troubleshooting — Slides</title>
+  <meta name="description" content="Slide trình bày khoá Monitoring, Troubleshooting & Test Integration (impress.js)." />
+  <link rel="stylesheet" href="css/slides.css" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+</head>
+<body class="impress-not-supported">
+
+  <div class="fallback-message">
+    <p><b>Trình duyệt của bạn chưa hỗ trợ impress.js.</b></p>
+    <p>Hãy mở bằng Chrome, Edge hoặc Firefox bản mới để xem slide với hiệu ứng đầy đủ.</p>
+  </div>
+
+  <div id="impress" data-transition-duration="700">
+
+    <!-- 1. TITLE -->
+    <div class="step title" data-x="0" data-y="0">
+      <div class="glow"></div>
+      <p class="kicker">Khoá đào tạo · 8 giờ · 5 session</p>
+      <h1>Monitoring, Troubleshooting<br />& Test Integration</h1>
+      <p class="lead">Giám sát hạ tầng k8s/Infra · Đọc log & xử lý sự cố · Tích hợp test tự động vào CI/CD</p>
+      <div class="pills">
+        <span>Prometheus</span><span>Grafana</span><span>PromQL</span><span>Kubernetes</span><span>Jenkins</span>
+      </div>
+    </div>
+
+    <!-- 2. AGENDA -->
+    <div class="step" data-x="1600" data-y="0">
+      <p class="kicker">Chương trình</p>
+      <h2>5 session trong 8 giờ</h2>
+      <div class="rows">
+        <div class="row"><div class="badge">1</div><div><div class="rt">Tổng quan Observability & bộ công cụ Monitoring</div></div><div class="dur">60'</div></div>
+        <div class="row"><div class="badge">2</div><div><div class="rt">Prometheus + Exporters: cài đặt & scrape metrics</div></div><div class="dur">90'</div></div>
+        <div class="row"><div class="badge">3</div><div><div class="rt">Grafana + PromQL: query & build dashboard</div></div><div class="dur">80'</div></div>
+        <div class="row"><div class="badge amber">4</div><div><div class="rt">Troubleshooting, đọc logs & fix cơ bản</div></div><div class="dur amber">90'</div></div>
+        <div class="row"><div class="badge amber">5</div><div><div class="rt">Tích hợp Test tự động vào Jenkins</div></div><div class="dur amber">90'</div></div>
+      </div>
+    </div>
+
+    <!-- 3. OUTCOMES -->
+    <div class="step" data-x="3200" data-y="0">
+      <p class="kicker">Mục tiêu</p>
+      <h2>Sau buổi học bạn sẽ làm được</h2>
+      <div class="cards three">
+        <div class="mini"><h3>Hiểu Observability</h3><p>Phân biệt Metrics – Logs – Traces.</p></div>
+        <div class="mini"><h3>Dựng Prometheus</h3><p>Cài + scrape Node/DB Exporter.</p></div>
+        <div class="mini"><h3>PromQL & Grafana</h3><p>Truy vấn & build dashboard.</p></div>
+        <div class="mini"><h3>Troubleshoot</h3><p>Đọc log, khoanh vùng, fix.</p></div>
+        <div class="mini"><h3>Test trong CI/CD</h3><p>Selenium/JUnit/pytest + Jenkins.</p></div>
+        <div class="mini"><h3>Dùng AI hỗ trợ</h3><p>Giải thích PromQL, sinh test.</p></div>
+      </div>
+    </div>
+
+    <!-- 4. SESSION 1 DIVIDER -->
+    <div class="step divider" data-x="4800" data-y="-260" data-scale="1.5">
+      <div class="glow"></div>
+      <p class="kicker">Session 1 · 60 phút</p>
+      <div class="two" style="align-items:center">
+        <p class="snum">1</p>
+        <div>
+          <h2>Tổng quan Monitoring & Observability</h2>
+          <p>Bức tranh tổng thể · Bản đồ công cụ · Kiến trúc Prometheus</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. THREE PILLARS -->
+    <div class="step" data-x="6400" data-y="0">
+      <p class="kicker">Session 1</p>
+      <h2>Ba trụ cột của Observability</h2>
+      <div class="cards three">
+        <div class="mini"><h3>Metrics</h3><p>Số liệu theo thời gian.<br /><b>Ở đâu / khi nào?</b></p></div>
+        <div class="mini"><h3>Logs</h3><p>Bản ghi sự kiện chi tiết.<br /><b>Tại sao?</b></p></div>
+        <div class="mini"><h3>Traces</h3><p>Hành trình 1 request.<br /><b>Ở đâu chậm?</b></p></div>
+      </div>
+      <p style="margin-top:22px"><strong>Nguyên tắc:</strong> metrics chỉ chỗ & lúc, logs chỉ nguyên nhân — kết hợp cả hai khi troubleshoot.</p>
+    </div>
+
+    <!-- 6. TOOL LANDSCAPE -->
+    <div class="step" data-x="8000" data-y="0">
+      <p class="kicker">Session 1</p>
+      <h2>Bản đồ công cụ k8s/Infra</h2>
+      <div class="cards">
+        <div class="mini"><h3>Metrics</h3><p>Prometheus · Grafana · Thanos</p></div>
+        <div class="mini"><h3>Logs</h3><p>Loki · ELK / EFK</p></div>
+        <div class="mini"><h3>Traces</h3><p>Jaeger · Tempo · OpenTelemetry</p></div>
+        <div class="mini"><h3>Alerting</h3><p>Alertmanager · Grafana Alerting</p></div>
+        <div class="mini"><h3>K8s-native</h3><p>kubectl top · kube-state-metrics · cAdvisor</p></div>
+        <div class="mini" style="background:#fdf1dc;border-color:#f4d79a"><h3 style="color:#b9740a">Trọng tâm hôm nay</h3><p>Prometheus + Grafana + Exporters</p></div>
+      </div>
+    </div>
+
+    <!-- 7. PROMETHEUS ARCHITECTURE -->
+    <div class="step" data-x="9600" data-y="0">
+      <p class="kicker">Session 1</p>
+      <h2>Kiến trúc Prometheus (mô hình PULL)</h2>
+      <div class="two">
+        <div class="rows">
+          <div class="row"><div class="badge">1</div><div><div class="rt">Targets / Exporters</div><div class="rd">expose /metrics (HTTP)</div></div></div>
+          <div class="row"><div class="badge">2</div><div><div class="rt">Prometheus</div><div class="rd">scrape định kỳ → TSDB</div></div></div>
+          <div class="row"><div class="badge">3</div><div><div class="rt">PromQL</div><div class="rd">truy vấn chuỗi thời gian</div></div></div>
+          <div class="row"><div class="badge">4</div><div><div class="rt">Grafana / Alertmanager</div><div class="rd">trực quan & cảnh báo</div></div></div>
+        </div>
+        <div class="mini" style="background:#0e2233;border:none;color:#fff">
+          <h3 style="color:#f6a623">4 Golden Signals</h3>
+          <p style="color:#d6e4ea">Latency · Traffic · Errors · Saturation.<br />Chọn metric ưu tiên, đừng thu thập tất cả.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 8. SESSION 2 DIVIDER -->
+    <div class="step divider" data-x="11200" data-y="-260" data-scale="1.5">
+      <div class="glow"></div>
+      <p class="kicker">Session 2 · 90 phút</p>
+      <div class="two" style="align-items:center">
+        <p class="snum">2</p>
+        <div>
+          <h2>Prometheus + Exporters</h2>
+          <p>Cài đặt · Cấu hình scrape · Lab 1 & Lab 2</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 9. PROMETHEUS + EXPORTERS -->
+    <div class="step" data-x="12800" data-y="0">
+      <p class="kicker">Session 2</p>
+      <h2>Exporter & cấu hình scrape</h2>
+      <div class="two">
+        <ul>
+          <li>Exporter = biến trạng thái hệ thống thành <b>/metrics</b></li>
+          <li>Node Exporter → CPU, RAM, disk, network</li>
+          <li>DB Exporter → MySQL / PostgreSQL</li>
+          <li>Status → Targets: mọi target phải <b>UP</b></li>
+        </ul>
+        <div class="code"><span class="k">global:</span>
+  scrape_interval: <span class="s">15s</span>
+
+<span class="k">scrape_configs:</span>
+  - job_name: <span class="s">'node'</span>
+    static_configs:
+      - targets:
+          [<span class="s">'node-exporter:9100'</span>]
+  - job_name: <span class="s">'mysql'</span>
+    static_configs:
+      - targets:
+          [<span class="s">'mysql-exporter:9104'</span>]</div>
+      </div>
+    </div>
+
+    <!-- 10. LAB 1 & 2 -->
+    <div class="step" data-x="14400" data-y="220">
+      <span class="labtag">● LAB 1 & 2</span>
+      <h2>Tạo metrics & scrape bằng Docker</h2>
+      <div class="goal"><b>Mục tiêu:</b> dựng nguồn metrics rồi cấu hình Prometheus thu thập.</div>
+      <div class="two">
+        <ul>
+          <li>Chạy Node Exporter + DB Exporter (Docker)</li>
+          <li>Mở /metrics quan sát dữ liệu thô</li>
+          <li>Viết prometheus.yml, chạy Prometheus</li>
+          <li>Status → Targets: tất cả UP</li>
+        </ul>
+        <div class="mini" style="background:#0e2233;border:none;color:#fff">
+          <h3 style="color:#f6a623">Nghiệm thu</h3>
+          <p style="color:#e6eef2">✓ Targets UP · ✓ chạy được <b>up == 1</b> · ✓ dừng 1 container → DOWN (mồi cho Session 4)</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 11. SESSION 3 DIVIDER -->
+    <div class="step divider" data-x="16000" data-y="-260" data-scale="1.5">
+      <div class="glow"></div>
+      <p class="kicker">Session 3 · 80 phút</p>
+      <div class="two" style="align-items:center">
+        <p class="snum">3</p>
+        <div>
+          <h2>Grafana + PromQL</h2>
+          <p>Truy vấn metrics · Build dashboard · Lab 3</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 12. PROMQL -->
+    <div class="step" data-x="17600" data-y="0">
+      <p class="kicker">Session 3</p>
+      <h2>PromQL cơ bản → thực chiến</h2>
+      <div class="two">
+        <ul>
+          <li>Instant vector vs Range vector</li>
+          <li><b>rate()</b> vs <b>irate()</b> — biến counter thành tốc độ</li>
+          <li>sum() / avg() ... <b>by(label)</b></li>
+          <li>histogram_quantile() cho p95/p99</li>
+        </ul>
+        <div>
+          <p style="font-size:16px;color:#5d6e78;margin:0 0 6px">CPU usage theo instance</p>
+          <div class="code" style="font-size:15px">100 - (avg by(instance)(rate(
+  node_cpu_seconds_total{
+    mode=<span class="s">"idle"</span>}[5m])) * 100)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 13. LAB 3 -->
+    <div class="step" data-x="19200" data-y="220">
+      <span class="labtag">● LAB 3</span>
+      <h2>Query & build Dashboard Grafana</h2>
+      <div class="goal"><b>Mục tiêu:</b> trực quan hoá metrics từ Prometheus.</div>
+      <div class="two">
+        <ul>
+          <li>Thêm data source Prometheus</li>
+          <li>Dashboard "Infra Overview": CPU/RAM/Disk/Net</li>
+          <li>Thêm biến <b>$instance</b> lọc theo host</li>
+          <li>Import Node Exporter Full (ID 1860)</li>
+        </ul>
+        <div class="mini" style="background:#0e2233;border:none;color:#fff">
+          <h3 style="color:#f6a623">Nghiệm thu</h3>
+          <p style="color:#e6eef2">✓ ≥ 4 panel dữ liệu thật · ✓ đổi $instance panel cập nhật đúng</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 14. SESSION 4 DIVIDER -->
+    <div class="step divider amber" data-x="20800" data-y="-260" data-scale="1.5">
+      <div class="glow"></div>
+      <p class="kicker" style="color:#f6a623">Session 4 · 90 phút</p>
+      <div class="two" style="align-items:center">
+        <p class="snum amber">4</p>
+        <div>
+          <h2>Troubleshooting & đọc logs</h2>
+          <p>Quy trình 5 bước · Lỗi thường gặp · Lab 4</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 15. 5-STEP PROCESS -->
+    <div class="step" data-x="22400" data-y="0">
+      <p class="kicker">Session 4</p>
+      <h2>Quy trình troubleshooting 5 bước</h2>
+      <div class="rows">
+        <div class="row"><div class="badge">1</div><div><div class="rt">Nhận diện</div><div class="rd">alert / dashboard / user report</div></div></div>
+        <div class="row"><div class="badge">2</div><div><div class="rt">Khoanh vùng</div><div class="rd">app / container / node / network / DB</div></div></div>
+        <div class="row"><div class="badge">3</div><div><div class="rt">Thu thập bằng chứng</div><div class="rd">metrics + logs + events</div></div></div>
+        <div class="row"><div class="badge amber">4</div><div><div class="rt">Giả thuyết & kiểm chứng</div><div class="rd">xác minh bằng dữ liệu</div></div></div>
+        <div class="row"><div class="badge amber">5</div><div><div class="rt">Fix → xác nhận → ghi lại</div><div class="rd">post-mortem nhẹ</div></div></div>
+      </div>
+    </div>
+
+    <!-- 16. ERRORS + LAB 4 -->
+    <div class="step" data-x="24000" data-y="220">
+      <p class="kicker">Session 4 · Lỗi phổ biến & Lab 4</p>
+      <h2>Đọc lỗi & fix cơ bản</h2>
+      <div class="two">
+        <ul>
+          <li><b>CrashLoopBackOff</b> → logs --previous</li>
+          <li><b>OOMKilled</b> → tăng limit / sửa app</li>
+          <li><b>ImagePullBackOff</b> → sai image/registry</li>
+          <li><b>Pending</b> → thiếu resource/schedule</li>
+        </ul>
+        <div class="code"><span class="c"># chẩn đoán</span>
+kubectl describe pod <span class="s">&lt;pod&gt;</span>
+kubectl logs <span class="s">&lt;pod&gt;</span> --previous
+kubectl top pod / node
+docker logs <span class="s">&lt;ct&gt;</span> --tail 100 -f</div>
+      </div>
+    </div>
+
+    <!-- 17. SESSION 5 DIVIDER -->
+    <div class="step divider amber" data-x="25600" data-y="-260" data-scale="1.5">
+      <div class="glow"></div>
+      <p class="kicker" style="color:#f6a623">Session 5 · 90 phút</p>
+      <div class="two" style="align-items:center">
+        <p class="snum amber">5</p>
+        <div>
+          <h2>Tích hợp Test vào Jenkins</h2>
+          <p>Vì sao cần test · Selenium/JUnit/pytest · Lab 5</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 18. JENKINS PIPELINE -->
+    <div class="step" data-x="27200" data-y="0">
+      <p class="kicker">Session 5</p>
+      <h2>Thêm bước test vào pipeline</h2>
+      <div class="two">
+        <div class="code" style="font-size:15px"><span class="k">pipeline</span> {
+  agent any
+  stages {
+    stage(<span class="s">'Unit (JUnit)'</span>) {
+      steps { sh <span class="s">'mvn test'</span> }
+      post { always { junit <span class="s">'**/*.xml'</span> } }
+    }
+    stage(<span class="s">'Py (pytest)'</span>) { ... }
+    stage(<span class="s">'E2E (Selenium)'</span>) { ... }
+  }
+  post { <span class="k">failure</span> { <span class="c">/* notify team */</span> } }
+}</div>
+        <ul>
+          <li><b>post { always { junit } }</b> — luôn thu report</li>
+          <li>Môi trường test tách biệt bằng Docker/K8s</li>
+          <li>Fail → screenshot Selenium + báo Slack/Email</li>
+          <li>Kim tự tháp: nhiều Unit, ít E2E</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 19. LAB 5 -->
+    <div class="step" data-x="28800" data-y="220">
+      <span class="labtag">● LAB 5</span>
+      <h2>Selenium + JUnit + pytest trong Jenkins</h2>
+      <div class="goal"><b>Mục tiêu:</b> chạy pipeline 3 loại test và xử lý kết quả.</div>
+      <div class="two">
+        <ul>
+          <li>Repo mẫu: JUnit + pytest + Selenium (Login)</li>
+          <li>Selenium qua Docker standalone-chrome</li>
+          <li>Jenkinsfile → xem Test Result</li>
+          <li>Fail → thông báo → sửa → pass</li>
+        </ul>
+        <div class="mini" style="background:#0e2233;border:none;color:#fff">
+          <h3 style="color:#f6a623">Nghiệm thu</h3>
+          <p style="color:#e6eef2">✓ 3 stage test chạy · ✓ có report · ✓ fail có thông báo + artifact</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 20. CLOSING -->
+    <div class="step closing" data-x="30400" data-y="0">
+      <div class="glow"></div>
+      <p class="kicker">Tổng kết</p>
+      <h1>Cảm ơn & Hỏi đáp</h1>
+      <p style="font-size:23px">Mạch xuyên suốt: <strong style="color:#1fbfb3">Metrics → Visualize → Troubleshoot → Quality gate</strong></p>
+      <p style="font-size:19px;color:#aec6d2">Tài nguyên: prometheus.io · grafana.com/dashboards (1860) · kubernetes.io/docs/tasks/debug · jenkins.io · selenium.dev</p>
+      <div class="pills" style="margin-top:20px"><span>Mario Education</span></div>
+    </div>
+
+    <!-- 21. OVERVIEW (zoom-out) -->
+    <div id="overview" class="step" data-x="15200" data-y="1600" data-scale="26"></div>
+
+  </div>
+
+  <div class="hint">Dùng <b>→ / Space</b> để tiếp · <b>←</b> để lùi · <b>Esc</b> xem toàn cảnh</div>
+
+  <script src="js/impress.js"></script>
+  <script>impress().init();</script>
+</body>
+</html>

@@ -3,6 +3,7 @@ const links = [
   { href: '/noi-dung', label: 'Nội dung' },
   { href: '/bai-giai', label: 'Bài giải' },
   { href: '/reference', label: 'Reference' },
+  { href: '/slides/', label: 'Slides' },
 ];
 const path = Astro.url.pathname;
 const isActive = (href: string) => path === href || path.startsWith(href + '/');

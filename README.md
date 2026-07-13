@@ -4,8 +4,10 @@ Ebook tĩnh xây bằng [Astro](https://astro.build), nội dung viết bằng *
 
 ## Cấu trúc
 
+Toàn bộ project nằm ngay ở thư mục gốc của repo.
+
 ```
-ebook/
+./
 ├─ src/
 │  ├─ content/
 │  │  ├─ config.ts            # schema các collection (lessons / solutions / references)
@@ -24,7 +26,6 @@ ebook/
 ## Chạy local
 
 ```bash
-cd ebook
 npm install
 npm run dev          # mở http://localhost:4321
 ```
@@ -36,27 +37,38 @@ npm run build        # xuất ra thư mục dist/
 npm run preview      # xem thử bản build
 ```
 
-## Deploy lên Cloudflare Pages
+## Deploy lên Cloudflare
 
-**Cách 1 — Kết nối Git (khuyến nghị):**
-1. Push repo lên GitHub/GitLab.
-2. Cloudflare Dashboard → **Workers & Pages** → **Create** → **Pages** → **Connect to Git**.
-3. Cấu hình build:
-   - **Framework preset:** Astro
-   - **Build command:** `npm run build`
-   - **Build output directory:** `dist`
-   - **Root directory:** `ebook` (nếu ebook nằm trong thư mục con)
-4. Save & Deploy. Mỗi lần push sẽ tự build lại.
+> ⚠️ **Yêu cầu wrangler v4** (`package.json` đã ghim `^4`). Nếu môi trường build còn dùng wrangler v3
+> sẽ báo *"Missing entry-point..."*. Chạy `npm install` để cài đúng phiên bản trước khi deploy.
 
-**Cách 2 — CLI Wrangler:**
+Project đã có sẵn `wrangler.jsonc` trỏ tới thư mục `dist` (Workers Static Assets), nên `wrangler deploy`
+hiểu đây là site tĩnh — không cần Worker script.
+
+**Cách 1 — CLI Wrangler (đơn giản nhất):**
 ```bash
-npm run build
-npx wrangler pages deploy dist            # lần đầu sẽ hỏi login + tên project
+npm install                 # đảm bảo wrangler v4
+npm run build               # xuất dist/
+npx wrangler deploy         # deploy (lần đầu hỏi login)
 ```
+Hoặc gộp: `npm run deploy`.
+
+**Cách 2 — Kết nối Git (Workers Builds):**
+1. Push repo lên GitHub/GitLab.
+2. Cloudflare Dashboard → **Workers & Pages** → **Create** → **Import a repository**.
+3. Cấu hình build:
+   - **Build command:** `npm run build`
+   - **Deploy command:** `npx wrangler deploy`
+   - **Root directory:** `/` (project ở gốc repo)
+4. Save & Deploy. Mỗi lần push sẽ tự build lại. URL: `https://monitoring-ebook.<account>.workers.dev`.
+
+**Muốn dùng Cloudflare Pages (pages.dev) thay vì Workers?**
+Xoá `wrangler.jsonc` và deploy bằng `npx wrangler pages deploy dist`, hoặc trong Dashboard tạo
+**Pages → Connect to Git** với Build output directory = `dist`.
 
 ## Thêm / sửa nội dung
 
-Xem hướng dẫn chi tiết trong `../skill.md`. Tóm tắt:
+Xem hướng dẫn chi tiết trong `skill.md`. Tóm tắt:
 
 - **Thêm bài học:** tạo `src/content/lessons/06-ten-bai.md` với frontmatter `title, session, duration, description, order`.
 - **Thêm bài giải:** tạo `src/content/solutions/lab-06-ten.md` với `title, lab, session, description, order`.
